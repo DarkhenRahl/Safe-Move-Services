@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - SafeHands Movers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="track-order.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-truck"></i> <a href="index.html" style="text-decoration: none; color: inherit;">SafeHands Movers</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#testimonials" class="nav-link">Reviews</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="track-order.html" class="nav-link track-button active">Track Order</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#quote" class="nav-link cta-button">Get Quote</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Track Order Hero Section -->
+    <section class="track-hero">
+        <div class="container">
+            <div class="track-hero-content">
+                <h1><i class="fas fa-search-location"></i> Track Your Global Move</h1>
+                <p>Stay updated on your international or domestic relocation with real-time tracking across 50+ countries</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Order Form Section -->
+    <section class="track-form-section">
+        <div class="container">
+            <div class="track-form-container">
+                <div class="track-form-card">
+                    <h2>Enter Your Tracking Information</h2>
+                    <form id="trackingForm" class="tracking-form">
+                        <div class="form-group">
+                            <label for="trackingNumber">Order/Tracking Number</label>
+                            <input type="text" id="trackingNumber" placeholder="Enter your tracking number (e.g., SH2025001234)" required>
+                            <small class="form-hint">Your tracking number was provided in your confirmation documentation</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary track-submit-btn">
+                            <i class="fas fa-search"></i> Track My Move
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="quick-track-info">
+                    <h3>Need Help?</h3>
+                    <div class="help-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Call Us</strong>
+                            <span>(555) 123-4567</span>
+                        </div>
+                    </div>
+                    <div class="help-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email Support</strong>
+                            <span>support@safehandsmovers.com</span>
+                        </div>
+                    </div>
+                    <div class="help-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Support Hours</strong>
+                            <span>Mon-Fri: 7AM-7PM, Sat: 8AM-5PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Status Section (Hidden by default) -->
+    <section id="orderStatusSection" class="order-status-section" style="display: none;">
+        <div class="container">
+            <div class="order-status-container">
+                <!-- Order Header -->
+                <div class="order-header">
+                    <div class="order-info">
+                        <h2>Move Status</h2>
+                        <div class="order-number">Order #<span id="displayOrderNumber"></span></div>
+                        <div class="order-date">Scheduled: <span id="displayOrderDate"></span></div>
+                    </div>
+                    <div class="order-actions">
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Details
+                        </button>
+                        <button class="btn btn-primary" onclick="contactSupport()">
+                            <i class="fas fa-phone"></i> Contact Team
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Timeline -->
+                <div class="progress-timeline">
+                    <h3>Move Progress</h3>
+                    <div class="timeline">
+                        <div class="timeline-item completed" id="step-1">
+                            <div class="timeline-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Order Confirmed</h4>
+                                <p>Your move has been scheduled and confirmed</p>
+                                <span class="timeline-date">Jan 15, 2025 - 10:30 AM</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed" id="step-2">
+                            <div class="timeline-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Team Assigned</h4>
+                                <p>Professional moving team has been assigned to your move</p>
+                                <span class="timeline-date">Jan 16, 2025 - 2:15 PM</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item active" id="step-3">
+                            <div class="timeline-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>In Transit</h4>
+                                <p>Your belongings are currently being transported</p>
+                                <span class="timeline-date">Jan 18, 2025 - 8:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending" id="step-4">
+                            <div class="timeline-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Delivery</h4>
+                                <p>Items will be delivered to your new location</p>
+                                <span class="timeline-date">Estimated: Jan 18, 2025 - 3:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending" id="step-5">
+                            <div class="timeline-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Move Complete</h4>
+                                <p>All items delivered and move completed</p>
+                                <span class="timeline-date">Pending completion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Details -->
+                <div class="order-details-grid">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Move Details</h3>
+                        <div class="detail-item">
+                            <strong>From:</strong>
+                            <span id="moveFrom">123 Oak Street, Washington, DC 20001</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>To:</strong>
+                            <span id="moveTo">456 Pine Avenue, Arlington, VA 22201</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Distance:</strong>
+                            <span id="moveDistance">12.5 miles</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Move Type:</strong>
+                            <span id="moveType">Residential - 2 Bedroom Apartment</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-users"></i> Team Information</h3>
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=60&h=60" alt="Team Leader">
+                            <div>
+                                <strong>Mike Johnson</strong>
+                                <span>Team Leader</span>
+                                <span class="team-phone">(555) 987-6543</span>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=60&h=60" alt="Team Member">
+                            <div>
+                                <strong>David Smith</strong>
+                                <span>Mover Specialist</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-info">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <strong>Vehicle:</strong>
+                                <span>26ft Moving Truck - License: SH2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-clipboard-list"></i> Services Included</h3>
+                        <ul class="services-list">
+                            <li><i class="fas fa-check"></i> Professional Packing</li>
+                            <li><i class="fas fa-check"></i> Furniture Disassembly/Assembly</li>
+                            <li><i class="fas fa-check"></i> Loading & Unloading</li>
+                            <li><i class="fas fa-check"></i> Transportation</li>
+                            <li><i class="fas fa-check"></i> Basic Insurance Coverage</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-dollar-sign"></i> Cost Breakdown</h3>
+                        <div class="cost-item">
+                            <span>Base Moving Service:</span>
+                            <strong>$850.00</strong>
+                        </div>
+                        <div class="cost-item">
+                            <span>Packing Materials:</span>
+                            <strong>$125.00</strong>
+                        </div>
+                        <div class="cost-item">
+                            <span>Additional Services:</span>
+                            <strong>$75.00</strong>
+                        </div>
+                        <div class="cost-item total">
+                            <span>Total Amount:</span>
+                            <strong>$1,050.00</strong>
+                        </div>
+                        <div class="payment-status paid">
+                            <i class="fas fa-check-circle"></i> Payment Completed
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Updates Section -->
+                <div class="live-updates">
+                    <h3><i class="fas fa-bell"></i> Live Updates</h3>
+                    <div class="update-item">
+                        <div class="update-time">8:45 AM</div>
+                        <div class="update-content">
+                            <strong>Team is 15 minutes away from delivery location</strong>
+                            <p>The moving team is currently en route to your new address. Estimated arrival: 9:00 AM</p>
+                        </div>
+                    </div>
+                    <div class="update-item">
+                        <div class="update-time">8:00 AM</div>
+                        <div class="update-content">
+                            <strong>Departed from origin</strong>
+                            <p>Your belongings have been loaded and the team is now heading to the destination.</p>
+                        </div>
+                    </div>
+                    <div class="update-item">
+                        <div class="update-time">7:30 AM</div>
+                        <div class="update-content">
+                            <strong>Loading in progress</strong>
+                            <p>The team has arrived at your pickup location and is loading your items.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Orders Section -->
+    <section class="sample-orders">
+        <div class="container">
+            <h3>Try Sample Tracking Numbers</h3>
+            <p>Don't have a tracking number? Try these sample orders to see how tracking works:</p>
+            <div class="sample-buttons">
+                <button class="btn btn-secondary sample-btn" data-tracking="SH2025001234">SH2025001234</button>
+                <button class="btn btn-secondary sample-btn" data-tracking="SH2025001235">SH2025001235</button>
+                <button class="btn btn-secondary sample-btn" data-tracking="SH2025001236">SH2025001236</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-truck"></i> SafeHands International</h3>
+                    <p>Your trusted global partner for safe, efficient, and stress-free relocation services. Veteran-owned and operated worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="track-order.html">Track Order</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>+1 (555) 123-4567 (Americas)</li>
+                        <li>+44 20 7946 0958 (Europe)</li>
+                        <li>+61 3 9123 4567 (Asia-Pacific)</li>
+                        <li>info@safehandsinternational.com</li>
+                        <li>50+ Countries Worldwide</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SafeHands International. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="track-order.js"></script>
+</body>
+</html>
